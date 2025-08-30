@@ -1,0 +1,22 @@
+# In a repository with CI workflows managed by one team
+# and CD workflows independently managed by another,
+# a workflow was introduced that referenced 'actions/setup-python@v3'.
+#
+# Dependabot submitted a PR that upgraded the 'v3' tag to 'v5'
+# but simultaneously downgraded the commit hash
+# to the hash corresponding to the 'v3' tag
+# (and updated the version comment to 'v3.1.4').
+#
+# This test file is the smallest file that demonstrates the bug.
+#
+
+on: [push]
+
+name: "Regression test - Downgrades should not occur"
+jobs:
+  test:
+    runs-on: "ubuntu-latest"
+
+    steps:
+      - uses: actions/setup-python@v3
+      - uses: actions/setup-python@0a5c61591373683505ea898e09a3ea4f39ef2b9c # v5.0.0
